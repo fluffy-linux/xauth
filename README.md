@@ -57,7 +57,7 @@ Ignore these errors shown during release.sh:
 
     /bin/sh: ../.changelog.tmp: Permission denied
     git directory not found: installing possibly empty changelog.
-    
+
     cp: cannot create regular file '../.INSTALL.tmp': Permission denied
     util-macros "pkgdatadir" from xorg-macros.pc not found: installing possibly empty INSTALL.
 
