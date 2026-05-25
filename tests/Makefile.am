@@ -2,6 +2,7 @@
 
 EXTRA_DIST = setup-sourced \
              test_xauth \
+             meson.build \
              010-xauth-add-inet.script 010-xauth-add-inet.stdout \
              020-xauth-add-local.script  020-xauth-add-local.stdout \
              030-xauth-extract.script  030-xauth-extract.stdout \
