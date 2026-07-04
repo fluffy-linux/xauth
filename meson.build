@@ -70,6 +70,24 @@ deps = [dep_libxext, dep_libxmuu, dep_libx11, dep_libxau, dep_xproto, dep_xtrans
 dep_libbsd = dependency('libbsd-overlay', required: false)
 libs = []
 
+prefix = []
+
+headers_to_check = [
+  'sys/types.h',
+  'sys/socket.h',       # socket
+  'netdb.h',            # gethostbyname, getaddrinfo, getnameinfo
+  'netinet/in.h',       # inet_ntop
+  'arpa/inet.h',        # inet_ntop
+  'string.h',           # strlcpy
+  'strings.h',          # strcasecmp
+  'stdlib.h',           # reallocarray
+]
+foreach h: headers_to_check
+  if cc.has_header(h, prefix: prefix)
+    prefix += f'#include <@h@>'
+  endif
+endforeach
+
 funcs_to_check_in_libs = {
 # Replacement for library checks in XTRANS_TCP_FLAGS:
 # SVR4 & Windows hide these in libraries other than libc
@@ -89,7 +107,8 @@ funcs_to_check_in_libs = {
 
 # Replacement for AC_SEARCH_LIBS
 foreach f, libs_to_check: funcs_to_check_in_libs
-  has_func = cc.has_function(f, args: system_extensions, dependencies: libs)
+  has_func = cc.has_function(f, args: system_extensions, prefix: prefix,
+                             dependencies: libs)
   if not has_func
     foreach l:  libs_to_check
       if l == 'bsd'
@@ -98,7 +117,7 @@ foreach f, libs_to_check: funcs_to_check_in_libs
         lib = cc.find_library(l, required: false)
       endif
       if lib.found()
-        has_func = cc.has_function(f, args: system_extensions,
+        has_func = cc.has_function(f, args: system_extensions, prefix: prefix,
                                    dependencies: [libs, lib])
         if has_func
           libs += lib
