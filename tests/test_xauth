@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 # This script is modelled after cmdtest:
 #   it takes all *.scripts and executes them and saves the stdout/err

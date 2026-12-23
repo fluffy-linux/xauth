@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/sw/bash/bin/sh
 
 # setup the test environment inside this shell
 . ${srcdir:-.}/setup-sourced
